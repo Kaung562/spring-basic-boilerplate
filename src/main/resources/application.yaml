@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: boilerplate
+  jpa:
+    hibernate:
+      ddl-auto: create
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    show-sql: true
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 300
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_batch_fetch_size: 300
+    generate-ddl: true
+    logging:
+      level:
+        org.hibernate.SQL: DEBUG
+        org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+        org.hibernate.type.descriptor.sql: TRACE
+        com.querydsl.jpa: DEBUG
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+
+rest:
+  template:
+    connection:
+      timeout: 5000
+    read:
+      timeout: 30000
+    pool:
+      max:
+        total: 200
+        per-route: 20
+
+server:
+    port: 8082
+    servlet:
+        context-path: /api/v1
