@@ -1,6 +1,6 @@
 spring:
   application:
-    name: boilerplate
+    name: eainlink
   jpa:
     hibernate:
       ddl-auto: create
@@ -38,6 +38,12 @@ rest:
       max:
         total: 200
         per-route: 20
+
+app:
+  jwt:
+    secret-key: ${JWT_SECRET}
+    access-token-time: ${ACCESS_TOKEN_TIME}
+    refresh-token-time: 30
 
 server:
     port: 8082
